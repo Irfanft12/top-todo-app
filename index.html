@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #ddfdf3;
+      font-family: sans-serif;
+    }
+    .container {
+      max-width: 800px;
+      margin-inline: auto;
+
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 40px;
+    }
+    .page-title {
+      font-size: 20px;
+      text-align: center;
+      color: #2d4b41;
+      margin-bottom: 20px;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+
+      .input-group {
+        flex: 1;
+        label {
+          display: block;
+          font-size: 12px;
+          font-weight: 600;
+          margin-bottom: 4px;
+        }
+        select,
+        textarea,
+        input {
+          width: 100%;
+          border: 1px solid #cafded;
+          padding: 10px;
+          border-radius: 6px;
+
+          &:focus {
+            outline-color: #b7d3ca;
+          }
+        }
+        textarea {
+          resize: none;
+          height: 37px;
+        }
+        
+      }
+      .btn-wrapper {
+
+          .add-btn {
+            background-color: #2d4b41;
+            border: 1px solid #2d4b41;
+            border-radius: 6px;
+            color: #b7d3ca;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            padding: 10px;
+
+            &:hover {
+              color: #e8fff8;
+              background-color: #3e6155;
+              border-color: #3e6155;
+            }
+            &:active {
+              box-shadow: 0 0 4px 2px rgb(0 0 0 / 20%);
+            }
+            
+          }
+      }
+
+    }
+    .line {
+      /* display: none; */
+      width: 90%;
+      margin-inline: auto;
+      margin-block: 30px;
+      border: 0;
+      height: 1px;
+      background-color: #86bdaa;
+      
+    }
+
+    ul {
+      list-style: none;
+      text-align: center;
+
+      li {
+        padding: 10px;
+        border: 1px solid #ddfdf3;
+        border-radius: 10px;
+        background-color: #ddfdf3;
+        display: flex;
+        gap: 10px;
+
+        &:not(:last-child) {
+          margin-bottom: 10px;
+        }
+        &.checked {
+          background-color: #d4d4d4;
+          border: 1px solid #d4d4d4;
+        }
+        
+        label {
+          align-self: flex-start;
+          margin: 5px;
+        }
+
+        .task-info-group {
+          padding: 10px;
+          border-radius: 6px;
+          background-color: #ffffff;
+          text-align: left;
+        }
+        .flex1 {
+          flex: 1;
+        }
+        .flex2 {
+          flex: 2;
+        }
+        .btn-wrapper {
+          align-self: center;
+          padding: 20px;
+          .delete-btn {
+            background-color: transparent;
+            border: 0;
+            cursor: pointer;
+          }
+        }
+        
+      }
+    }
+
+    @media (min-width: 768px) {
+      .input-group {
+        
+        &.md-w-30 {
+          min-width: calc(30% - 5px);
+        }
+        &.md-w-70 {
+          min-width: calc(70% - 5px);
+        }
+        &.md-w-equal {
+          flex: 1;
+        }
+        
+      }
+      .btn-wrapper {
+        &.md-w-equal {
+          flex: 1;
+          margin-block-start: auto;
+
+        }
+      }
+      
+    }
+
+    @media (max-width: 767px) {
+      form {
+        .btn-wrapper,
+        .input-group {
+          flex-basis: 100%;
+        }
+        .btn-wrapper {
+          margin-top: 10px;
+        }
+      }
+      ul {
+        li {
+          flex-wrap: wrap;
+
+          .description {
+            flex-basis: 100%;
+          }
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="page-title">Task List</h2>
+    <form>
+      <div class="input-group md-w-30">
+        <label for="title">Title</label>
+        <input type="text" id="title">
+      </div>
+      <div class="input-group md-w-70">
+        <label for="description">Description</label>
+        <textarea name="" id="description"></textarea>
+      </div>
+      <div class="input-group md-w-equal">
+        <label for="due-date">Due Date</label>
+        <input type="date" id="due-date">
+      </div>
+      <div class="input-group md-w-equal">
+        <label for="priority">Priority</label>
+        <select name="" id="priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="btn-wrapper md-w-equal">
+        <button class="add-btn">Add Task</button>
+      </div>
+      
+    </form>
+    <hr class="line">
+    <ul class="task-list">
+      No Task, Please add one.
+    </ul>
+  </div>
+
+  <script>
+    const form = document.querySelector("form");
+    const titleInput = document.querySelector("#title");
+    const descriptionInput = document.querySelector("#description");
+    const dueDateInput = document.querySelector("#due-date");
+    const priorityInput = document.querySelector("#priority");
+    const taskList = document.querySelector(".task-list");
+
+    let tasks = [];
+    
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const titleValue = titleInput.value.trim();
+      const descriptionValue = descriptionInput.value.trim();
+      const dueDateValue = dueDateInput.value.trim();
+      const priorityValue = priorityInput.value;
+
+      const inputs = form.querySelectorAll("input, textarea, select");
+      const allFilled = [...inputs].every(el => !('value' in el) || el.value.trim() !== "");
+
+      if (allFilled) {
+        const task = {
+          id: Date.now(),
+          title: titleValue,
+          description: descriptionValue,
+          dueDate: dueDateValue,
+          priority: priorityValue,
+          complete: false
+        }
+
+        tasks.push(task);
+        form.reset();
+        renderTasks(tasks);
+        saveToLocalStorage(tasks);
+      } 
+
+      
+    })
+
+    function saveToLocalStorage(tasks) {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks(tasks);
+    }
+
+    function getFromLocalStorage() {
+      const data = localStorage.getItem("tasks");
+      if (data) {
+        tasks = JSON.parse(data);
+        renderTasks(tasks);
+      }
+      
+    }
+
+    getFromLocalStorage();
+
+    function renderTasks(tasks) {
+      taskList.innerHTML = "";
+
+      tasks.forEach(function(task) {
+        const checked = task.complete ? "checked" : null;
+        const li = document.createElement("li");
+        li.setAttribute("data-key", task.id)
+        if (task.complete) {
+          li.classList.add("checked");
+        }
+        li.innerHTML = `
+        <label>
+          <input type="checkbox" ${checked}>
+        </label>
+        <div class="task-info-group flex1">
+          <h4>Task Name</h4>
+          <p>${task.title}</p>
+        </div>
+        <div class="task-info-group flex2 description">
+          <h4>Description</h4>
+          <p>${task.description}</p>
+        </div>
+        <div class="task-info-group flex1">
+          <h4>Due date</h4>
+          <p>${task.dueDate}</p>
+        </div>
+        <div class="task-info-group flex1">
+          <h4>Priority</h4>
+          <p>${task.priority}</p>
+        </div>
+        <div class="btn-wrapper">
+          <button class="delete-btn">
+            <img src="./delete-red-icon.svg">
+          </button>
+        </div>
+
+        `;
+
+        taskList.appendChild(li);
+      })
+    }
+
+    taskList.addEventListener("click", function(e) {
+      
+      if (e.target.closest(".delete-btn")) {
+        const id = e.target.parentElement.parentElement.parentElement.getAttribute("data-key");
+        deleteTask(id);
+      }
+
+      if (e.target.closest("input[type=checkbox]")) {
+        const id = e.target.parentElement.parentElement.getAttribute("data-key");
+        toggle(id);
+      }
+    })
+
+    function deleteTask(id) {
+      tasks = tasks.filter(function(task) {
+       return task.id != id;
+      })
+      saveToLocalStorage(tasks);
+    }
+
+    function toggle(id) {
+      tasks.forEach(task => {
+        if (task.id == id) {
+          task.complete = !task.complete;
+        }
+      });
+
+      saveToLocalStorage(tasks);
+    }
+  </script>
+</body>
+</html>
